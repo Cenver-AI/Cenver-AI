@@ -1,0 +1,17 @@
+# 本地凭据与个人记录
+.env
+.env.*
+!.env.example
+.private/
+
+# 系统和编辑器
+.DS_Store
+.idea/
+
+# 学习实验产生的本地文件
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+*.log
+coverage.out
