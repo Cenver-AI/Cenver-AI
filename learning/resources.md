@@ -1,39 +1,47 @@
-# 学习资料索引
+# 分层学习资料索引
 
-每周按问题阅读少量资料，读完要能在代码、实验或文章中使用。下面是候选阅读清单，链接于 2026-12-01 核对；“已核对链接”不代表已经学完，也不代表所有供应商功能相同。
+主线先用 Google 机器学习课程的指定模块补概念，再用 Hugging Face 中文课程理解模型结构。其余资料按当周问题查阅，论文先读摘要、架构图与相关段落，不要求通读全部资料或刷完整课程。
 
-## 核心资料
+基础来源于 2026-12-02 核对，沿用的检索与后端参考链接于 2026-12-01 核对。资料语言、接口和章节会变化，实践时选择与当前环境匹配的稳定版本；链接可访问不等于已经学完或运行验证。
 
-| 编号 | 原始资料 | 何时读 | 重点与读后任务 |
-| --- | --- | --- | --- |
-| R01 | [DeepSeek API 官方文档](https://api-docs.deepseek.com/) | W01—W03 | 作为一种可选服务的调用文档示例，读请求、响应、错误、用量和流式部分。实际使用其他供应商时换成其官方文档，不混用字段或默认值。完成一次成功和一次失败调用。 |
-| R02 | [Python 官方教程](https://docs.python.org/3/tutorial/) | W01 起按需 | 已有编程经验，优先看函数、数据结构、模块、JSON 和异常处理。最多先花 2 小时，目标是读懂并改写一个实验，不从头刷完整课程。 |
-| R03 | [Go 官方文档](https://go.dev/doc/) | W01、W02、W09 | 按需要查看标准库中的 `context`、`net/http`、`encoding/json` 和测试工具；已有基础跳过入门部分。用取消或超时实验验证理解。 |
-| R04 | [MDN Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) | W02 | 看事件流格式、连接结束和错误处理。用于理解 SSE；实际模型流式接口仍核对供应商协议。 |
-| R05 | [OpenAI Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | W03、W05、W06 | 借鉴任务定义、样例、评分与持续评估的方法；不要求使用该供应商或其评估平台。写出自己项目的通过条件和失败样例。 |
-| R06 | [Qdrant Semantic Search 101](https://qdrant.tech/documentation/tutorials-basics/search-beginners/)；[Hybrid Queries](https://qdrant.tech/documentation/search/hybrid-queries/) | W04—W06 | 先读语义检索入门，理解文本、向量和检索结果；基线完成后再选读结果融合。阅读不要求开通云服务或必须部署 Qdrant，实际实验按自己的存储方案执行。 |
-| R07 | [pgvector 官方仓库和说明](https://github.com/pgvector/pgvector) | W04 后按需 | 决定使用 PostgreSQL 时阅读距离、查询和索引部分；先把小数据集的正确性跑通，再考虑近似索引。 |
-| R08 | [Anthropic Building effective agents](https://www.anthropic.com/research/building-effective-agents) | W07 | 理解固定工作流和动态工具选择的取舍。原文发表于 2024 年，架构思路可参考，工具和接口按当前文档核对。 |
-| R09 | [Claude Tool use 官方文档](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | W07 | 理解工具定义、调用请求、执行和结果回传。把流程映射到自己选择的模型服务，不能直接假设字段兼容。 |
-| R10 | [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro) | W09 选修 | 先理解协议连接什么、客户端和服务端各做什么。有余力才实现一个只读工具，并核对当时的协议版本。 |
+## 基础与模型原理
 
-embedding 实验前，补录实际所选 embedding 模型的官方文档，核对向量维度、输入限制和相似度使用方法。此处不把聊天 API 默认视为已经提供 embedding 能力。
+| 编号 | 原始资料 | 阅读范围与任务 |
+| --- | --- | --- |
+| F01 | [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) | W01 主线。按缺口选损失与梯度、泛化与过拟合、神经网络、embedding 和 LLM 相关模块。用一个数值例子解释计算与数据拆分，不要求先学完整套经典 ML。 |
+| F02 | [Hugging Face 中文 LLM Course](https://huggingface.co/learn/llm-course/zh-CN/chapter1/1) | W01—W02 主线。先看第 1 章模型类型和工作方式，随后定向看第 2 章的 tokenizer 与模型输入；第 6 章分词细节按需。代码实验需要能读基础 Python，遇缺口再回查 F18。 |
+| F03 | [Attention Is All You Need](https://arxiv.org/abs/1706.03762) | W02 辅助。先看结构图、attention 和位置表示，理解 Q/K/V 与掩码。原始架构与具体新模型可能不同，不要求复现全部训练。 |
+| F04 | [InstructGPT](https://arxiv.org/abs/2203.02155)；[DPO](https://arxiv.org/abs/2305.18290) | W03 选读流程图与摘要，区分示范数据的监督微调和偏好对齐，认识不同对齐方法。无需本期实现强化学习训练。 |
+| F05 | [Transformers Text generation](https://huggingface.co/docs/transformers/main/en/llm_tutorial)；[KV cache](https://huggingface.co/docs/transformers/main/en/kv_cache) | W03 认识生成、采样与缓存，W08 回看推理资源。文档 main 分支可能需要开发版本，实际安装时选匹配的稳定版本，不照抄模型名与版本。 |
+| F06 | [LoRA 原始论文](https://arxiv.org/abs/2106.09685) | W03 了解冻结基座与低秩参数更新，说明数据和训练目标。先会判断是否需要，不强制跑训练。 |
+| F07 | [Hugging Face PEFT](https://huggingface.co/docs/peft/index) | W03 浏览总览，区分微调方法与具体工具；只有确定训练需求后再读执行教程。 |
+| F08 | [Transformers 量化概览](https://huggingface.co/docs/transformers/en/quantization/overview)；[蒸馏原始论文](https://arxiv.org/abs/1503.02531) | W03 认识量化与蒸馏的不同目的，W08 再结合硬件。各选相关概念阅读，不比较所有算法。 |
 
-## 阅读后的最小记录
+## 应用与工程
 
-每份实际使用的资料在对应日志中写下：
+| 编号 | 原始资料 | 阅读范围与任务 |
+| --- | --- | --- |
+| F09 | [Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)；[Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) | W04 重点。区分指令、示例、上下文、Schema 与业务校验，记录拒答与中断。OpenAI 格式兼容的服务未必支持相同特性，具体以所用模型文档和实验为准。 |
+| F10 | [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | 全程参考。任务标准、基线、开发与留出样例、人工核对和持续回归；借鉴方法，不要求使用特定评估平台。 |
+| F11 | [RAG 原始论文](https://arxiv.org/abs/2005.11401) | W05 先读整体架构，理解检索与生成组合。现代应用流水线未必复现论文中的联合训练方法。 |
+| F12 | [Qdrant Semantic Search 101](https://qdrant.tech/documentation/tutorials-basics/search-beginners/)；[Hybrid Queries](https://qdrant.tech/documentation/search/hybrid-queries/) | W05 先看语义检索，W06 按失败原因选读混合检索。阅读不要求开通云服务，实际存储可采用自己的简单方案。 |
+| F13 | [pgvector 官方仓库](https://github.com/pgvector/pgvector) | W05—W06 按需查距离、查询和索引；决定使用 PostgreSQL 时再实践，小数据先确保正确性。 |
+| F14 | [Building effective agents](https://www.anthropic.com/research/building-effective-agents)；[ReAct](https://arxiv.org/abs/2210.03629) | W07 理解固定工作流与动态决策。前者发表于 2024 年，工具细节需查当前文档；后者用于认识行动与观察的组织思路，不要求模型暴露内部推理。 |
+| F15 | [Claude Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | W07 理解定义、请求、执行和结果回传；协议思想通用，具体消息字段按所用服务核对。 |
+| F16 | [MCP 官方介绍](https://modelcontextprotocol.io/docs/getting-started/intro) | W07 理解客户端、服务端与工具的关系，实现 server 为选修；实际使用时核对协议版本。 |
+| F17 | [Ollama 上下文与资源](https://docs.ollama.com/context-length)；[vLLM 文档](https://docs.vllm.ai/en/latest/) | W08 复用已有 Ollama 经验，重点看上下文资源与部署取舍。vLLM 作为推理服务参考，不强制同时安装或购买 GPU。 |
+| F18 | [Go 官方文档](https://go.dev/doc/)；[Python 官方教程](https://docs.python.org/3/tutorial/)；[MDN SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) | 全程按需回查。Go 的 context、HTTP 和测试；Python 的数据、模块、异常和 JSON；流式实验再查 SSE。不将已有后端基础重列为整周课程。 |
 
-- 原始链接和阅读日期。
-- 它解决的具体问题，以及适合什么基础的读者。
-- 自己已经验证的结论和未验证的部分。
-- 关联代码、实验或文章。
+## 实际服务资料
 
-遇到新教程，先判断它是否解决当前问题；没有使用场景就保留链接，不临时更换整条路线。公开视频和课程可以后续补充，优先选择能看到前置条件、示例代码和实际运行结果的材料。
+已有 OpenAI 标准调用经验继续复用；实际供应商、模型、embedding、结构化输出和工具能力分别核实。保留 [DeepSeek 文档](https://api-docs.deepseek.com/) 作为可选供应商参考，不默认改用它，也不把聊天能力等同于 embedding 能力。
 
-## 后续补录
+| 实际使用项 | 官方文档链接 | 当前用途 | 模型或版本 | 最近验证日期 |
+| --- | --- | --- | --- | --- |
+| 模型服务 | 待填 | 复用已有调用，核对功能 | 待填 | 待填 |
+| 本地 Ollama 模型 | 待填 | 复用已有部署经验 | 待填 | 待填 |
+| embedding 模型 | 待选择 | W05 检索实验 | 待填 | 待填 |
 
-| 资料 | 原始链接 | 要解决的问题 | 阅读状态 | 关联成果 | 最近核对日期 |
-| --- | --- | --- | --- | --- | --- |
-| 待选择的模型服务与 embedding 文档 | 待填 | 实际调用与向量生成 | 未选择 | 待填 | 待填 |
+## 读完后留下什么
 
-状态使用“未读、已读未实践、已实践、需更新”。只存链接、摘要和自己的实践，不搬运受限资料全文。
+在笔记中记录原始链接、阅读日期、解决的问题、自己的解释、已经验证与未验证的部分，链接到相关实验或文章。状态可用“未读、已读未实践、已实践、需更新”。只存链接、摘要和自己的成果，不搬运受限资料全文。
