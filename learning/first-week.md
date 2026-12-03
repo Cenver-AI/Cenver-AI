@@ -23,6 +23,6 @@
 - 依据与成果：原始来源、例子、图、代码或实际输出。
 - 还没解决：结论边界和下一个问题。
 
-使用 [问题记录模板](../content/templates/question.md)。已经创建 [D1 待学习记录](../content/entries/2026-12-03-ai-application-parts/index.md)，答案和成果均留待实际学习后补充。
+使用 [问题记录模板](../content/templates/question.md)。[D1 问题记录](../content/entries/2026-12-03-ai-application-parts/index.md) 已补充个人答案与阅读链接，待补具体任务示例与关系图。
 
 复杂操作跨日时，每天选一个可输出的子问题：先验证能否运行，再检查失败场景，最后比较改进结果。进度不足时可以输出已确认的部分与卡点，不编造学习完成状态。
