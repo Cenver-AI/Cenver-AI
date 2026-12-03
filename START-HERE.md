@@ -1,43 +1,45 @@
-# AI 应用学习与公开记录
+# 以问题答案与成果为主的 AI 学习
 
-从已有后端经验出发，学习 AI 应用开发，把项目、实验和复盘持续分享出来。内容积累优先，求职并行，变现暂不启动。
+按模块组织知识，每天带着一个问题去阅读、推演或操作，产出自己的答案与依据。每日记录本身就是内容原稿，后续个人主页和平台内容从同一份材料展示或改写。
 
-本期于 2026 年 12 月 2 日修订为“知识框架、查漏补缺、专题实验、项目验证”。12 月 2—6 日梳理起点，12 月 7 日至 2027 年 2 月 28 日进行 12 周学习。每周约 20 小时，日期可按实际进度顺延。
+当前于 2026-12-03 调整为模块与问题驱动。每周约 20 小时，不再按固定周次要求刷完知识；三个月左右回看内容、能力与项目机会。内容积累优先，求职并行，变现后置。
 
-## 从这里开始
+## 今天从这里开始
 
-1. 阅读 [AI 应用与大模型知识地图](learning/knowledge-map.md)，核对 [能力自测](learning/self-assessment.md)。
-2. 阅读 [12 周学习计划](learning/plan.md)，完成 [起点梳理与第一周](learning/first-week.md)。
-3. 按 [学习资料索引](learning/resources.md) 阅读当周资料，边读边做。
-4. 在 [学习日志](learning/logs/README.md) 中记录真实过程，每周用 [复盘模板](learning/reviews/README.md) 调整下一周。
-5. 从实践中写出主稿，按 [平台分工](content/README.md) 改写，再填写 [发布记录](content/publishing.md)。
+1. 从 [模块问题清单](learning/modules.md) 选一个主问题，参考 [首轮七天问题](learning/first-week.md)。
+2. 打开 [第一条待学习记录](content/entries/2026-12-03-ai-application-parts/index.md)，先写疑问，带着它学习。
+3. 补上自己的答案、例子或实际成果，核对来源，说明未解决部分。
+4. 完成后更新 [内容索引](content/entries/README.md)，用本机 Git 提交。适合公开展示时再改状态。
+5. 每周从这些记录精选一篇扩写或分发，完成 [回顾](learning/reviews/README.md)。
+
+这条初始记录是草稿，尚无实际学习结论。公开状态只决定未来网站是否收录，不为公开仓库提供隐私保护。
 
 ## 目录
 
-| 位置 | 放什么 |
+| 位置 | 用途 |
 | --- | --- |
-| [learning/](learning/knowledge-map.md) | 知识地图、能力自测、学习计划与资料索引 |
-| [learning/logs/](learning/logs/README.md) | 每次学习的问题、实验和结论 |
-| [learning/reviews/](learning/reviews/README.md) | 每周复盘和下一周安排 |
-| [projects/](projects/README.md) | 专题实验说明、项目选择、后续代码和评估 |
-| [content/](content/README.md) | 内容主稿、平台版本和发布记录 |
-| [website/](website/README.md) | 简单个人主页的内容和建设范围 |
-| [career/](career/README.md) | 岗位能力观察、项目表达和求职准备 |
+| [learning/plan.md](learning/plan.md) | 每日学习与输出流程、时间安排与完成标准 |
+| [learning/modules.md](learning/modules.md) | 各模块的主问题清单 |
+| [learning/knowledge-map.md](learning/knowledge-map.md) | 完整知识范围与掌握深度，作为查阅地图 |
+| [learning/resources.md](learning/resources.md) | 根据问题选择原始资料 |
+| [learning/self-assessment.md](learning/self-assessment.md) | 已有经验与待补缺口 |
+| [content/entries](content/entries/README.md) | 每日答案、实验成果与模块总结，也是未来主页内容源 |
+| [content/templates/question.md](content/templates/question.md) | 问题记录模板 |
+| [content](content/README.md) | 精选长文、平台改写与发布记录 |
+| [projects](projects/README.md) | 专题代码与后续综合项目的安排 |
+| [website](website/README.md) | Git 内容到个人主页的展示方案，尚未建站 |
+| [career](career/README.md) | 按需要观察岗位与整理技能证据 |
 
-专题实验实际开始时放入 `experiments/主题名/`；综合项目选定后放入 `projects/项目名/`；文章开始写时放入 `content/articles/主题名/`。暂不预建空代码和空文章。
+专题实验开始时创建 experiments/主题名，综合项目选定后创建 projects/项目名。每日记录链接到代码与图片，不另抄写一份相同日志。
 
-## 当前基线
+## 当前起点与边界
 
-- 已确认：5 年多 Go 后端经验，目前在职，每周约 20 小时；会 OpenAI 标准格式调用，用过 Ollama 本地部署。
-- 第一批入口：GitHub、简单个人主页、小红书、掘金、知乎、即刻。
-- Go 用于服务和工具集成，Python 按模型实验需要补齐。已会调用与部署通过自测跳过，重点补模型原理、应用基础和评估。
-- 提示词与结构化输出需补齐区别，RAG、工具与评估程度待自测；综合项目暂不锁定，见 [项目安排](projects/README.md)。分发程序继续后置。
-- 文档建立和本机 GitHub 同步已完成，学习成果与内容发布按实际情况补录。
+5 年多 Go 后端经验，会 OpenAI 标准格式调用，使用过 Ollama 本地部署。已有能力通过旧成果与短实验核对，重点补模型原理、提示词与结构化输出、检索、工具和评估。
 
-## 本地和 GitHub
+综合项目目前不预设方向，从学习、工作中的重复问题和读者反馈寻找。分发程序继续后置。第一批入口是 GitHub、个人主页、小红书、掘金、知乎与即刻；每天有输出不要求每天多平台各发长文。
 
-远端仓库：[Cenver-AI/Cenver-AI](https://github.com/Cenver-AI/Cenver-AI)。此仓库也承载个人资料介绍，保留原有介绍，在本目录中维护学习材料。
+## 本地与 GitHub
 
-GitHub 操作使用本机 Git 和 GitHub CLI，不使用 GPT 账号绑定的 GitHub 连接。登录信息由本机工具管理，不写进仓库。
+使用本机 Git 和 GitHub CLI 操作 [Cenver-AI/Cenver-AI](https://github.com/Cenver-AI/Cenver-AI)，不绑定 GPT 账号。代码与文档提交只是内容保存；个人主页自动构建需要后续实现，并未因本次修改而启用。
 
-公开仓库只保存可公开材料。个人投递明细、联系方式、未脱敏面试记录放在被忽略的 `.private/` 中；资料索引保存原始链接和自己的理解，不上传他人的付费课件、电子书或未经授权的资料全文。
+公开仓库仅保存可公开内容，私人草稿、联系方式和未脱敏材料放在被忽略的 .private 目录中。资料保留原始链接与自己的理解，不搬运受限资料全文。

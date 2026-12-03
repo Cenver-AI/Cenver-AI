@@ -15,3 +15,7 @@ __pycache__/
 node_modules/
 *.log
 coverage.out
+
+# 这里的 logs 是学习文档目录，覆盖本机对 logs/ 的全局忽略
+!learning/logs/
+!learning/logs/*.md
