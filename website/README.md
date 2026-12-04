@@ -1,47 +1,59 @@
-# 从 Git 仓库展示学习内容
+# 学习记录到个人官网
 
-目标是在本地写一份问题答案，推送 GitHub 后，由个人主页自动展示；GitHub 仓库也可以立即作为阅读入口。本轮先约定内容结构与展示方案，尚未建站、启用 Pages 或添加部署流程。
+官网：[cenver-ai.github.io](https://cenver-ai.github.io/) · 全部记录：[学习记录](https://cenver-ai.github.io/notes/)
 
-## 展示的是什么
+官网源代码及生成器位于独立仓库 [Cenver-AI/Cenver-AI.github.io](https://github.com/Cenver-AI/Cenver-AI.github.io)，本机目录为 `../../Cenver-AI.github.io/`。后续官网布局在独立仓库修改；学习正文继续在本仓库维护。
 
-正文来自 [content/entries](../content/entries/README.md) 中的学习答案、实验与总结。Git commit 用于追踪修改和来源，不直接当成文章正文；同一天多个提交不计为多篇成果。
+## 日常发布
 
-未来首页可展示个人介绍、最新答案、模块入口与项目成果。每条内容页显示主问题、自己的答案、依据或实际结果、未知部分和原始文件链接。
+1. 在 `content/entries/YYYY-MM-DD-简短主题/index.md` 写记录，图片放在同目录的 `assets/`。
+2. 使用 [问题模板](../content/templates/question.md) 中的元数据。草稿保持 `status: draft`。
+3. 核对自己的答案、依据和摘要后，改为 `status: published`，提交并推送本仓库的 `main` 分支。
+4. 官网仓库的 [Sync learning records and deploy](https://github.com/Cenver-AI/Cenver-AI.github.io/actions/workflows/publish-learning.yml) 约每 15 分钟拉取本仓库 `main`，校验记录并生成网页。
+5. 生成成功后自动部署 GitHub Pages，进度以官网仓库的 Actions 为准。需要立即同步时，可在该工作流页面手动运行。
 
-## 推荐的自动展示流程
+```yaml
+---
+title: "你的主问题"
+date: 2026-12-04
+module: orientation
+type: concept
+status: published
+summary: "用自己的话概括本次实际得到的答案与局限。"
+---
+```
 
-1. 本地编辑问题记录与对应图片，核对自己的答案与证据。
-2. 准备公开时把 status 改为 published，使用本机 Git 提交并推送。
-3. GitHub Actions 检出仓库，只读取约定的内容目录并校验字段。
-4. 静态站点生成文章、模块列表与时间列表，成功后部署到 GitHub Pages。
-5. 以后修正同一个文件并再次推送，主页重建，记录网址保持稳定。
+这是字段示例，不是待发布的文章。未完全解决的问题也可以公开，但正文和摘要需如实说明已有调查结果及未知部分。
 
-GitHub Pages 可以从仓库托管静态网站，自定义 Actions 可连接构建与部署。[Pages 说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)、[自定义构建流程](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。本流程为待实现方案，不表示推送已经触发网站更新。
+## 官网会展示什么
 
-## 如何选择展示方式
+| 入口 | 展示方式 |
+| --- | --- |
+| 首页“最新学习记录” | 日期倒序，最新 5 条 |
+| `/notes/` | 全部已发布记录 |
+| `/notes/modules/<module>/` | 已发布记录的模块列表 |
+| `/notes/<原稿目录名>/` | 文章正文、日期、模块和 GitHub 原稿链接 |
 
-| 方式 | 适合情况 | 当前建议 |
-| --- | --- | --- |
-| GitHub 文档与索引 | 先开始写内容，接受仓库阅读界面 | 立即可用，无需另建后台 |
-| 静态博客与个人主页 | 希望有个人介绍、最新内容、模块分类和文章页 | 后续优先路线，内容继续来自本仓库 |
-| 文档型站点 | 更偏知识手册、左侧目录和系统阅读 | 可选，内容依然保留 Markdown |
-| 已有自建官网接内容 | 未来已经有自己的前后端系统 | 构建时读取同一内容源，避免再维护一份正文 |
+标题调整不改变网址；目录名作为稳定标识。列表按元数据 `date` 排序，不把 Git 提交次数当文章数。
 
-具体生成器到建站时再定：Astro 的内容集合适合组织带字段的内容，VitePress 默认偏技术文档。两者都能处理 Markdown，但需按本约定实现目录读取、状态过滤与链接处理，不是加字段就会自动生效。[Astro 内容集合](https://docs.astro.build/en/guides/content-collections/)、[VitePress 说明](https://vitepress.dev/guide/what-is-vitepress)。不需要同时采用两套工具。
+## 发布检查与撤回
 
-## 未来构建应遵守的约定
+- 只读取 `content/entries/*/index.md`，只生成 `published` 内容；草稿不生成可直接访问的文章页。
+- 已发布内容必须有标题、日期、模块、类型、摘要和正文。类型为 `concept`、`experiment`、`review`，日期为有效的 `YYYY-MM-DD`。
+- 支持 Markdown 标题、表格、代码块和图片；不执行原始 HTML。站内标题锚点会加 `section-` 前缀。
+- 本地相对链接必须存在且位于本仓库内。指向另一篇已发布记录的链接转为官网地址，指向学习材料或源码的链接保留 GitHub 阅读入口。
+- 同目录引用的 PNG/JPEG/GIF/WebP/AVIF/SVG 图片随文章复制；仅复制已发布文章实际引用的图片。
+- 已发布文章不能链接到草稿或 `.private` 文件。校验或生成失败时，不推送半成品，线上保留上次成功版本。
+- 删除原稿或把状态改回 `draft` 并推送后，会从官网移除文章及对应图片。
 
-- 只把 `content/entries/*/index.md` 作为文章源，读取 title、date、module、type、status、summary。
-- 只为 published 内容生成正文、目录、模块页、搜索与订阅数据；草稿不能只是从首页隐藏却仍可直接访问。
-- 目录名作为稳定网址标识，修改标题不改网址；日期按记录日期显示，Git 提交历史作为可选修订信息。
-- 处理相对链接和同目录图片；实验与项目源码可以链接回 GitHub，不能假设本地路径在网站上直接有效。
-- 构建校验失败时保留上一次成功部署，不把半成品作为新站点发布。
-- 模板、私人文件与仓库管理文档不自动生成公开文章。公开 GitHub 仓库里的 draft 仍然能被阅读，status 不是访问控制。
+公开 GitHub 仓库中的草稿仍然可读，`status` 不是隐私控制。私人原稿放在被忽略的 `.private/`，不要推送。
 
-初次建站只做个人介绍、内容列表、模块页与正文页；搜索、评论、订阅和复杂后台按实际需求增加。
+## 自动同步配置
 
-## 域名与地址
+工作流位于官网仓库的 [`.github/workflows/publish-learning.yml`](https://github.com/Cenver-AI/Cenver-AI.github.io/blob/main/.github/workflows/publish-learning.yml)。每 15 分钟读取本仓库公开的 `main`，也支持官网源码推送触发和手动运行。GitHub 排队可能延迟检查，不承诺推送后立即展示。
 
-当前仓库 `Cenver-AI/Cenver-AI` 承载 GitHub 个人资料介绍，但不自动拥有账号根站点地址。按 GitHub Pages 的命名规则，账号站点需要 `Cenver-AI.github.io` 仓库；当前仓库若启用项目站点，默认形态为 `https://cenver-ai.github.io/Cenver-AI/`，启用时还需核对仓库设置与构建基础路径。也可以以后绑定自有域名。[站点类型与地址规则](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+不新增个人 token、SSH deploy key 或跨仓库写权限。官网工作流只读两个仓库，使用 GitHub 自动签发的本仓库临时权限部署 Pages，生成内容不回写仓库。生成器、依赖、回归测试和故障排查见 [官网仓库说明](https://github.com/Cenver-AI/Cenver-AI.github.io#readme)。
 
-具体地址以实际部署结果为准。本期没有创建托管站点、购买域名或开通额外服务。
+公开官网仓库若 60 天无活动，GitHub 可能自动停用定时工作流；届时在 Actions 重新启用。
+
+当前继续使用免费的 GitHub Pages 和默认域名，未购买服务器或自有域名。搜索、评论、订阅和文章分发到其他平台尚未实现。

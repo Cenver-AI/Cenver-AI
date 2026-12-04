@@ -12,7 +12,7 @@
 4. 完成后更新 [内容索引](content/entries/README.md)，用本机 Git 提交。适合公开展示时再改状态。
 5. 每周从这些记录精选一篇扩写或分发，完成 [回顾](learning/reviews/README.md)。
 
-这条初始记录已补充个人答案与阅读链接，仍为草稿，待补具体任务示例与关系图。公开状态只决定未来网站是否收录，不为公开仓库提供隐私保护。
+这条初始记录已补充个人答案与阅读链接，仍为草稿，待补具体任务示例与关系图。公开状态只决定官网是否收录，不为公开仓库提供隐私保护。
 
 ## 目录
 
@@ -27,7 +27,7 @@
 | [content/templates/question.md](content/templates/question.md) | 问题记录模板 |
 | [content](content/README.md) | 精选长文、平台改写与发布记录 |
 | [projects](projects/README.md) | 专题代码与后续综合项目的安排 |
-| [website](website/README.md) | Git 内容到个人主页的展示方案，尚未建站 |
+| [website](website/README.md) | 学习记录到个人官网的自动发布说明 |
 | [career](career/README.md) | 按需要观察岗位与整理技能证据 |
 
 专题实验开始时创建 experiments/主题名，综合项目选定后创建 projects/项目名。每日记录链接到代码与图片，不另抄写一份相同日志。
@@ -40,6 +40,6 @@
 
 ## 本地与 GitHub
 
-使用本机 Git 和 GitHub CLI 操作 [Cenver-AI/Cenver-AI](https://github.com/Cenver-AI/Cenver-AI)，不绑定 GPT 账号。代码与文档提交只是内容保存；个人主页自动构建需要后续实现，并未因本次修改而启用。
+使用本机 Git 和 GitHub CLI 操作 [Cenver-AI/Cenver-AI](https://github.com/Cenver-AI/Cenver-AI)，不绑定 GPT 账号。`content/entries/*/index.md` 中标记为 `published` 的记录，推送 `main` 后由官网约每 15 分钟自动同步到 [个人官网](https://cenver-ai.github.io/notes/)；草稿保持在学习仓库，不生成官网文章。具体见 [发布说明](website/README.md)。
 
 公开仓库仅保存可公开内容，私人草稿、联系方式和未脱敏材料放在被忽略的 .private 目录中。资料保留原始链接与自己的理解，不搬运受限资料全文。
