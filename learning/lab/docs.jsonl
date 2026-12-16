@@ -1,0 +1,10 @@
+{"id":"A01","version":"v1","method":"GET","path":"/v1/orders/{id}","text":"按正整数 id 查询一笔订单，响应包含 id 和 status。"}
+{"id":"A02","version":"v2","method":"GET","path":"/v2/orders/{order_id}","text":"按正整数 order_id 查询订单详情，响应包含 order_id 和 state。"}
+{"id":"A03","version":"v1","method":"GET","path":"/v1/orders","text":"分页查询订单列表。page 从 1 开始，page_size 默认 20，最大 50。"}
+{"id":"A04","version":"v2","method":"GET","path":"/v2/orders","text":"按游标查询订单列表。首屏不传 cursor，后续传上页的 next_cursor。limit 默认 10，最大 100。"}
+{"id":"A05","version":"v1","method":"GET","path":"/v1/orders/{id}/shipments","text":"按订单 id 获取关联的包裹列表，每个包裹带有一个 tracking_no。"}
+{"id":"A06","version":"v1","method":"GET","path":"/v1/shipments/{tracking_no}","text":"按运单号 tracking_no 查询物流轨迹，返回途经站点和时间。"}
+{"id":"A07","version":"v1","method":"GET","path":"/v1/refunds/{refund_id}","text":"按退款单号 refund_id 查退款进度，返回处理状态。"}
+{"id":"A08","version":"v1","method":"GET","path":"/v1/orders/{id}/items","text":"按订单 id 查询商品明细，包括商品编号和数量。"}
+{"id":"A09","version":"v1","method":"GET","path":"/v1/orders/{id}/invoice","text":"按订单 id 获取电子发票信息，返回发票编号。"}
+{"id":"A10","version":"v1","method":"POST","path":"/v1/orders/search","text":"在请求体中传多个订单编号 ids 批量检索订单，上限 20 个编号。只读查询。"}

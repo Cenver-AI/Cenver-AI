@@ -1,0 +1,8 @@
+{"id":"Q1","question":"在 v1 里，查 42 号订单详情用哪个接口？","action":"answer","sources":["A01"]}
+{"id":"Q2","question":"v2 取下一屏订单，要传什么？一次最多几条？","action":"answer","sources":["A04"]}
+{"id":"Q3","question":"只有 v1 的订单号，想知道快递经过了哪些站点，要依次查什么？","action":"answer","sources":["A05","A06"]}
+{"id":"Q4","question":"v1 能一次查询 12 个订单编号吗？用什么方法？","action":"answer","sources":["A10"]}
+{"id":"Q5","question":"v1 和 v2 订单详情的状态字段分别叫什么？","action":"answer","sources":["A01","A02"]}
+{"id":"Q6","question":"怎么调 v1 的取消订单接口？","action":"unknown","sources":[]}
+{"id":"Q7","question":"v2 允许上传多大的头像？","action":"unknown","sources":[]}
+{"id":"Q8","question":"查订单列表每页最多几条？","action":"clarify","sources":[]}
