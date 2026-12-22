@@ -3,7 +3,7 @@ title: "一个 AI 应用除了模型调用，还需要哪些部分？"
 date: 2026-12-03
 module: orientation
 type: concept
-status: draft
+status: published
 summary: "用 42 号订单对比表单查询、接口问答和实时查单。表单可以直接路由，问接口可以一次完成理解和回答，判断是否发货则需要订单系统的查询结果。"
 ---
 

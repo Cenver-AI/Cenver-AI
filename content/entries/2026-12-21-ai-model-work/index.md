@@ -3,7 +3,7 @@ title: "大模型在这个应用里能做哪一类工作？"
 date: 2026-12-21
 module: orientation
 type: concept
-status: draft
+status: published
 summary: "区分 AI、机器学习、深度学习、生成式 AI 与 LLM，并用接口助手比较规则、分类模型和大模型的职责与取舍。"
 ---
 
