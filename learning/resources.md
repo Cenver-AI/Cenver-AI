@@ -22,7 +22,7 @@
 | W02 分不清输入和输出时间 | [Ollama 生成接口](https://docs.ollama.com/api/generate) 与 [运行中模型](https://docs.ollama.com/api/ps) | 逐项解释 token 数、加载耗时、输入处理和生成耗时，记录单位和实际可见的字段 |
 | W03 兼容接口的输出约束不确定 | [本地 Ollama 的 format](https://docs.ollama.com/capabilities/structured-outputs) 或 [OpenAI 结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)，再看 [Go JSON 解码器](https://pkg.go.dev/encoding/json#Decoder.DisallowUnknownFields) | 确认实际服务是否支持 Schema、如何表示拒答与截断。Go 拒绝未知字段后仍需另查必填项和事实 |
 | W03–W05 如何公平比较检索前后 | [开发与测试数据划分](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)、[Elastic 排名评估](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) | 对照 [练习的算分约定](lab/README.md) 手算多证据题。需要真实向量时查 [Ollama embed](https://docs.ollama.com/api/embed)，不需要安装 Elastic |
-| W06–W07 分不清谁请求、谁执行 | [Ollama 工具调用](https://docs.ollama.com/capabilities/tool-calling) 与 [MCP 工具规范](https://modelcontextprotocol.io/specification/latest/server/tools) | 对照一次模型工具请求与 MCP 客户端调用，把执行权限、消息方向和工具错误标在图上 |
+| W05–W07 分不清谁请求、谁执行 | [Ollama 工具调用](https://docs.ollama.com/capabilities/tool-calling) 与 [MCP 工具规范](https://modelcontextprotocol.io/specification/latest/server/tools) | 对照一次模型工具请求与 MCP 客户端调用，把执行权限、消息方向和工具错误标在图上 |
 | W08 需要证明取消和回归有效 | [Go context](https://pkg.go.dev/context#WithTimeout)、[httptest](https://pkg.go.dev/net/http/httptest)、[评估实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | 用可控慢服务重现断流，保存观察范围与断言。把发现的失败样本加进回归集 |
 
 ## 原有参考库

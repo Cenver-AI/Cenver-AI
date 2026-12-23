@@ -39,22 +39,24 @@ status, err := GetOrderStatus(ctx, 42)
 
 ## D4 模型内部的向量和检索向量能直接互换吗？
 
-读 [Didilili 18](https://didilili.github.io/ai-agents-from-zero/#/18-向量数据库与Embedding实战) §1、§4–5。结合 [小林的 Transformer 输入层图解](https://xiaolinnote.com/ai/llm/transformer_architecture.html)，假定一个接口是一块、每块用一个稠密向量，画出同一段含 n 个 token 的文本在模型输入处和在检索索引里的表示，标出向量个数、维度和用途。
+**从 [D3 的实测](../content/entries/2026-12-22-token-count/index.md) 继续，今天用 2 小时。** 先用 10 分钟猜一猜，同一句“查询订单 42 的状态。”在生成模型的输入端有几个向量，交给检索模型做一次查询时又会得到几个？D3 的 7 个 token 只代表当时计算器的口径，换模型时用 n 表示待测个数。
 
-拿自拟向量 `q=(1,0)`、`a=(2,0)`、`b=(1,1)` 手算点积和余弦相似度，再把 b 放大 3 倍。**输出**计算表和一个“维度一样能否直接比较”的判断。明确这些数值来自手算，真实 embedding 排名留给 W04。
+用 30 分钟读 [Didilili 18](https://didilili.github.io/ai-agents-from-zero/#/18-向量数据库与Embedding实战) §1、§4–5。结合 [小林的 Transformer 输入层图解](https://xiaolinnote.com/ai/llm/transformer_architecture.html)，假定检索模型给每个查询和每个文档块各生成一个稠密向量。画出同一段文本在生成模型输入层和检索端的表示，标出个数、维度和用途。再画一条从查询到文档块的相似度比较路径。
+
+用 50 分钟完成画图与计算。拿自拟向量 `q=(1,0)`、`a=(2,0)`、`b=(1,1)` 手算点积和余弦相似度，再把 b 放大 3 倍。最后 30 分钟写自己的判断，附图和计算表。再看 [A01](lab/docs.jsonl#L1) 和 [A05](lab/docs.jsonl#L5)，预测“查状态”和“拿运单号”各应优先找哪条。把手算与预测分开，留给 [W04](modules.md#w04-检索) 实测。
 
 ## D5 生成时哪些位置能互相看见？
 
 读 [小林 · Transformer](https://xiaolinnote.com/ai/llm/transformer_architecture.html)。计算卡住时看 [动手学深度学习 · 注意力评分与掩码](https://zh.d2l.ai/chapter_attention/attention-scoring.html)。
 
-用两个位置做单头示意，取 `Q=K=[[1,0],[0,1]]`、`V=[[2,0],[0,4]]`。算 `QKᵀ/√2`，在按行 softmax 前遮住未来位置，再乘 V。去掉掩码重算第一行。**输出**两行权重和前后对照，检查每行总和及未来项权重，用例子解释 Q、K、V 各影响哪一步。
+在 2 小时内先用两个分数 `[0, 1]` 算一次 softmax，检查归一化后总和。再用两个位置做单头示意，取 `Q=K=[[1,0],[0,1]]`、`V=[[2,0],[0,4]]`。算 `QKᵀ/√2`，在按行 softmax 前遮住未来位置，再乘 V。去掉掩码重算第一行。**输出**两行权重和前后对照，检查每行总和及未来项权重，用例子解释 Q、K、V 各影响哪一步。
 
 ## D6 下一个 token 的概率从哪里来？
 
-先闭卷画图，再对照 [面栈 · Transformer](https://mianstack.com/question/q-0625/) 和 [Didilili 30](https://didilili.github.io/ai-agents-from-zero/#/30-模型训练原理与高效微调) §1。只读损失与参数更新。
+今天分两段，每段 2 小时，余下 2 小时补算或复查 D4–D5。先闭卷画图，再对照 [面栈 · Transformer](https://mianstack.com/question/q-0625/) 和 [Didilili 30](https://didilili.github.io/ai-agents-from-zero/#/30-模型训练原理与高效微调) §1。只读损失与参数更新。
 
 - 前半段在 D3–D5 的结果之间补上位置、注意力、前馈层、logits 与解码。画出生成第一个 token 后，下一轮输入如何变。
-- 后半段用两个候选的 logits `[0, 1]`，指定第二个是训练目标。算 softmax 和目标的负对数概率。把第二项改为 2，比较损失方向。可用纸笔或 Go 测试，公式查 [动手学深度学习 · softmax 回归](https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html)。
+- 后半段复用 D5 的两个候选 logits `[0, 1]`，指定第二个是训练目标。算 softmax 和目标的负对数概率。把第二项改为 2，比较损失方向。可用纸笔或 Go 测试，公式查 [动手学深度学习 · softmax 回归](https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html)。
 
 **输出**一张生成图和一张两次计算的表。在图上另标训练时才涉及的目标、梯度和更新步骤，明确哪些数字是示意。
 
@@ -62,4 +64,6 @@ status, err := GetOrderStatus(ctx, 42)
 
 合上资料，用 90 秒回答“表单已经知道要查哪一个接口，为什么还要调模型？”再用 90 秒回答“同一行 Go 代码进模型后发生了什么？”卡住的点回到对应证据修正。
 
-**输出**一条 `review`，链接本周的图和表，写明一项修正、一个未解问题。候选稿可选《查一次订单，需要几次模型调用？》或《Go 的 len 和模型的 token，拿三行输入实测》。只有实测过才用实测标题。下次从 [训练与推理](modules.md#w02-训练与推理) 继续。
+用 1 小时完成口述和纠错，2 小时写一条 `review`，链接图和表，注明一项修正与一个未解问题。最后 1 小时看 [订单 Agent 任务书](../projects/README.md)，给“怎么查”“现在发货了吗”“如果发货再告诉我查运单的接口”各写一行所需证据与停止条件，暂时只做预测。
+
+下次从 [训练与推理](modules.md#w02-训练与推理) 继续，前三天的记录保留原样。

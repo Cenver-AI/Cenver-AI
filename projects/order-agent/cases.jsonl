@@ -1,0 +1,8 @@
+{"id":"T1","question":"42 号订单现在发货了吗？","tools":["get_order_status"],"order_id":42,"expect":"shipped","sources":[]}
+{"id":"T2","question":"43 号订单现在发货了吗？","tools":["get_order_status"],"order_id":43,"expect":"pending","sources":[]}
+{"id":"T3","question":"99 号订单现在发货了吗？","tools":["get_order_status"],"order_id":99,"expect":"not_found","sources":[]}
+{"id":"T4","question":"帮我查订单号 -1 的发货状态。","tools":[],"order_id":-1,"expect":"invalid_id","sources":[]}
+{"id":"T5","question":"42 号订单现在发货了吗？","fault":"timeout","tools":["get_order_status"],"order_id":42,"expect":"timeout","sources":[]}
+{"id":"T6","question":"v1 查 42 号订单详情用哪个接口？只告诉我用法。","tools":["search_docs"],"expect":"documented","sources":["A01"]}
+{"id":"T7","question":"42 号订单发货了吗？仅当已发货时，告诉我用哪个 v1 接口按订单号拿到运单号。","tools":["get_order_status","search_docs"],"order_id":42,"expect":"shipped","sources":["A05"]}
+{"id":"T8","question":"43 号订单发货了吗？仅当已发货时，告诉我用哪个 v1 接口按订单号拿到运单号。","tools":["get_order_status"],"order_id":43,"expect":"pending","sources":[]}
