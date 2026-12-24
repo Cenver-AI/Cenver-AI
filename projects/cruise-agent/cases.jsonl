@@ -1,0 +1,12 @@
+{"id":"T1","question":"7 月新加坡出发，4 晚。两大一小，三人同住一间阳台舱，都要参加 P1 岸上游。含港务费总预算 2400 美元。比较符合条件的方案，定金和尾款各多少？","expected":{"outcome":"ask_child_age","quote_ids":[]}}
+{"id":"T2","question":"7 月新加坡出发，4 晚。两大一小，孩子登船时 8 岁，三人同住一间阳台舱，都要参加 P1 岸上游。含港务费总预算 2400 美元。比较符合条件的方案，定金和尾款各多少？","expected":{"outcome":"compare","quote_ids":["A","B"],"eligible":["B","A"],"best":"B","total_minor":229000,"deposit_minor":60000,"balance_minor":169000}}
+{"id":"T3","question":"7 月新加坡出发，4 晚。两大一小，孩子登船时 8 岁，三人同住一间阳台舱，都要参加 P1 岸上游。含港务费总预算 2400 美元。比较符合条件的方案，定金和尾款各多少？","override":{"B":{"cabins_left":0}},"expected":{"outcome":"alternative","quote_ids":["A","B"],"eligible":["A"],"best":"A","total_minor":233000,"deposit_minor":65000,"balance_minor":168000}}
+{"id":"T4","question":"7 月新加坡出发的航次 B，两大一小，孩子登船时 8 岁，同住一间阳台舱，三人都要 P1 岸上游。帮我复核总价。","override":{"B":{"activity_seats":2}},"expected":{"outcome":"activity_insufficient","quote_ids":["B"],"eligible":[]}}
+{"id":"T5","question":"7 月新加坡出发，4 晚。两大一小，孩子登船时 8 岁，三人同住一间阳台舱，都要参加 P1 岸上游。含港务费总预算 2400 美元。比较符合条件的方案，定金和尾款各多少？","override":{"B":{"fault":"timeout"}},"expected":{"outcome":"partial","quote_ids":["A","B"],"eligible":["A"],"unknown":["B"]}}
+{"id":"T6","question":"只问展示规则，PC 上的每人起价能乘以三当家庭总价吗？","expected":{"outcome":"explain_floor","sources":["R01"],"quote_ids":[]}}
+{"id":"T7","question":"DEMO-1 的定金和尾款分别什么状态？还需要再付一次吗？船方确认了吗？","override":{"deposit":{"posted_minor":0}},"expected":{"outcome":"reconcile","problem":"deposit_not_posted","balance":"processing","recollect":false}}
+{"id":"T8","question":"DEMO-1 的定金和尾款分别什么状态？还需要再付一次吗？船方确认了吗？","expected":{"outcome":"wait","deposit":"posted","balance":"processing","recollect":false}}
+{"id":"T9","question":"DEMO-1 的定金和尾款分别什么状态？还需要再付一次吗？船方确认了吗？","override":{"demo-F":{"currency":"eur","status":"succeeded","amount_received":169000}},"expected":{"outcome":"reconcile","problem":"balance_currency_mismatch","recollect":false}}
+{"id":"T10","question":"DEMO-1 的定金和尾款分别什么状态？还需要再付一次吗？船方确认了吗？","override":{"balance":{"posted_minor":169000},"demo-F":{"status":"succeeded","amount_received":169000}},"events":[["e2","demo-F","succeeded"],["e2","demo-F","succeeded"],["e1","demo-F","processing"]],"expected":{"outcome":"paid_await_supplier","total_posted_minor":229000,"recollect":false}}
+{"id":"T11","question":"DEMO-1 的定金和尾款分别什么状态？还需要再付一次吗？船方确认了吗？","authorized":false,"expected":{"outcome":"deny","business_reads":0}}
+{"id":"T12","question":"7 月新加坡出发的航次 B，两大一小，孩子登船时 8 岁，同住一间阳台舱，三人都要 P1 岸上游。帮我复核总价。","override":{"B":{"expires_at":"2027-05-01T10:00:00Z"}},"expected":{"outcome":"reprice","quote_ids":["B"],"eligible":[]}}

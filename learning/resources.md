@@ -1,6 +1,6 @@
 # 三个主站怎么用
 
-[今天读哪一节](first-week.md) · [每天的问题与直达链接](modules.md) · [10 周总览](plan.md)
+[从 D4 继续](first-week.md#d4-模型内部的向量和检索向量能直接互换吗) · [每天的问题与直达链接](modules.md) · [10 周总览](plan.md)
 
 2026-12-16 按公开目录、相关章节和题目抽查。日常以每日表里的一节为起点，带着自己的问题看。能举例、能验证就停，不需要把相同内容在三站读三遍。
 
@@ -21,8 +21,9 @@
 | W01 能讲原理却不会算 | [动手学深度学习 · 注意力与掩码](https://zh.d2l.ai/chapter_attention/attention-scoring.html) 和 [softmax 与交叉熵](https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html) | 手算两行注意力、两个候选的损失。想看到真实 token 边界再查 [分词器](https://huggingface.co/learn/llm-course/zh-CN/chapter2/4) |
 | W02 分不清输入和输出时间 | [Ollama 生成接口](https://docs.ollama.com/api/generate) 与 [运行中模型](https://docs.ollama.com/api/ps) | 逐项解释 token 数、加载耗时、输入处理和生成耗时，记录单位和实际可见的字段 |
 | W03 兼容接口的输出约束不确定 | [本地 Ollama 的 format](https://docs.ollama.com/capabilities/structured-outputs) 或 [OpenAI 结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)，再看 [Go JSON 解码器](https://pkg.go.dev/encoding/json#Decoder.DisallowUnknownFields) | 确认实际服务是否支持 Schema、如何表示拒答与截断。Go 拒绝未知字段后仍需另查必填项和事实 |
-| W03–W05 如何公平比较检索前后 | [开发与测试数据划分](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)、[Elastic 排名评估](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) | 对照 [练习的算分约定](lab/README.md) 手算多证据题。需要真实向量时查 [Ollama embed](https://docs.ollama.com/api/embed)，不需要安装 Elastic |
+| W03–W05 如何公平比较检索前后 | [开发与测试数据划分](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets)、[Elastic 排名评估](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) | 对照 [邮轮规则题评分约定](../projects/cruise-agent/README.md) 手算多证据题。需要真实向量时查 [Ollama embed](https://docs.ollama.com/api/embed)，不需要安装 Elastic |
 | W05–W07 分不清谁请求、谁执行 | [Ollama 工具调用](https://docs.ollama.com/capabilities/tool-calling) 与 [MCP 工具规范](https://modelcontextprotocol.io/specification/latest/server/tools) | 对照一次模型工具请求与 MCP 客户端调用，把执行权限、消息方向和工具错误标在图上 |
+| W07–W08 怎样核对定金和尾款 | [Stripe 状态](https://docs.stripe.com/payments/paymentintents/lifecycle) · [PaymentIntent 字段](https://docs.stripe.com/api/payment_intents/object) · [Webhook](https://docs.stripe.com/webhooks) | 核对每期支付对象、目标金额和已收金额的差别。用重复、乱序、币种冲突样本检验核账结果 |
 | W08 需要证明取消和回归有效 | [Go context](https://pkg.go.dev/context#WithTimeout)、[httptest](https://pkg.go.dev/net/http/httptest)、[评估实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | 用可控慢服务重现断流，保存观察范围与断言。把发现的失败样本加进回归集 |
 
 ## 原有参考库

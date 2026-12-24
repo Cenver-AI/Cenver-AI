@@ -1,4 +1,6 @@
-# 练习材料 · 给 Go 开发者的接口助手
+# 早期练习 · 给 Go 开发者的接口助手
+
+这里保留 D1–D3 的原始资料和旧练习说明。D4 起使用 [邮轮项目](../../projects/README.md) 的新数据。
 
 [回到计划](../plan.md) · [首周任务](../first-week.md) · [按周练习](../modules.md)
 
@@ -49,9 +51,9 @@ PYTHON
 
 第 5 周把检索函数封装成 `search_docs(query)`，第 6 周只新增一个本地模拟工具 `get_order_status(id)`。约定模拟数据为 42 返回 `shipped`，43 返回 `pending`，其他正整数返回查无记录。负数应在程序侧拦下，超时通过测试替身触发。只问接口用法时，应查资料并避免误调状态工具。模型接口不支持原生工具调用时，可以用结构化动作请求。固定消息回放只能验证 Go 执行逻辑，模型决策仍待实测。
 
-[Agent 用例 T1–T8](../../projects/order-agent/cases.jsonl) 单独计分。先用 T7 和 T8 验证状态变化会改变下一步动作，按 [项目任务书](../../projects/README.md) 留存轨迹。第 6 周另封存两道 Agent 留出题，第 10 周与四道文档留出题分别计分。
+[Agent 用例 T1–T8](../../projects/order-agent/cases.jsonl) 单独计分。先用 T7 和 T8 验证状态变化会改变下一步动作，按 [旧项目任务书](../../projects/order-agent/README.md) 留存轨迹。第 6 周另封存两道 Agent 留出题，第 10 周与四道文档留出题分别计分。
 
-实验记录可以复制下面这行表头，按需删列。主项目代码放在 `projects/order-agent/`，链接回 [当天记录](../../content/entries/README.md)。
+实验记录可以复制下面这行表头，按需删列。原练习代码目录为 `projects/order-agent/`，链接回 [当天记录](../../content/entries/README.md)。
 
 | 题号 | 版本与改动 | 预期 | 实际输出或文件 | 来源排名或工具轨迹 | 判定和理由 | 耗时与用量 |
 | --- | --- | --- | --- | --- | --- | --- |

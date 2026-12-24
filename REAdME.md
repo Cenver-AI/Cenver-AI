@@ -65,7 +65,7 @@
 - [每日内容索引](content/entries/README.md)：答案、实验与总结，后续主页的内容来源
 - [首轮七天问题](learning/first-week.md)：可以现在开始的问题与最小输出
 - [学习资料索引](learning/resources.md)：按问题查阅的原始资料与实践任务
-- [Go 订单查询 Agent 项目计划](projects/README.md) · 两个只读工具、分支判断与回归用例
+- [海外邮轮预订客服 Agent](projects/README.md) · 缓存选航次、实时验价、Stripe 分期核查
 - [内容与发布记录](content/README.md)：每日记录到多平台精选内容
 - [个人主页自动发布](website/README.md)：同一份 Markdown 推送后自动展示
 

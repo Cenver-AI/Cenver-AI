@@ -1,0 +1,132 @@
+{
+  "as_of": "2027-05-01T10:00:00Z",
+  "currency": "USD",
+  "policy": {
+    "version": "demo-1",
+    "activity_id": "P1",
+    "minimum_age_at_embarkation": 8
+  },
+  "listings": [
+    {
+      "id": "A",
+      "port": "Singapore",
+      "departure": "2027-07-06",
+      "nights": 4,
+      "cabin_type": "balcony",
+      "from_minor": 69900,
+      "currency": "USD",
+      "cached_at": "2027-05-01T09:00:00Z"
+    },
+    {
+      "id": "B",
+      "port": "Singapore",
+      "departure": "2027-07-13",
+      "nights": 4,
+      "cabin_type": "balcony",
+      "from_minor": 72900,
+      "currency": "USD",
+      "cached_at": "2027-05-01T09:00:00Z"
+    },
+    {
+      "id": "C",
+      "port": "Singapore",
+      "departure": "2027-07-18",
+      "nights": 4,
+      "cabin_type": "inside",
+      "from_minor": 49900,
+      "currency": "USD",
+      "cached_at": "2027-05-01T09:00:00Z"
+    },
+    {
+      "id": "D",
+      "port": "Singapore",
+      "departure": "2027-08-06",
+      "nights": 4,
+      "cabin_type": "balcony",
+      "from_minor": 59900,
+      "currency": "USD",
+      "cached_at": "2027-05-01T09:00:00Z"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "A",
+      "quote_id": "demo-A",
+      "expires_at": "2027-05-01T10:15:00Z",
+      "cabin_type": "balcony",
+      "adults": 2,
+      "children_ages_at_embarkation": [
+        8
+      ],
+      "capacity": 3,
+      "cabins_left": 1,
+      "base_minor": 188000,
+      "port_fees_minor": 21000,
+      "activity_id": "P1",
+      "activity_seats": 3,
+      "activity_group_minor": 24000,
+      "currency": "USD",
+      "deposit_minor": 65000,
+      "balance_minor": 168000,
+      "balance_due": "2027-06-01"
+    },
+    {
+      "id": "B",
+      "quote_id": "demo-B",
+      "expires_at": "2027-05-01T10:15:00Z",
+      "cabin_type": "balcony",
+      "adults": 2,
+      "children_ages_at_embarkation": [
+        8
+      ],
+      "capacity": 3,
+      "cabins_left": 1,
+      "base_minor": 184000,
+      "port_fees_minor": 21000,
+      "activity_id": "P1",
+      "activity_seats": 3,
+      "activity_group_minor": 24000,
+      "currency": "USD",
+      "deposit_minor": 60000,
+      "balance_minor": 169000,
+      "balance_due": "2027-06-08"
+    }
+  ],
+  "booking": {
+    "ref": "DEMO-1",
+    "quote_id": "demo-B",
+    "state": "pending_supplier",
+    "currency": "USD",
+    "total_minor": 229000,
+    "installments": [
+      {
+        "stage": "deposit",
+        "due_minor": 60000,
+        "posted_minor": 60000,
+        "reference": "demo-D"
+      },
+      {
+        "stage": "balance",
+        "due_minor": 169000,
+        "posted_minor": 0,
+        "reference": "demo-F"
+      }
+    ]
+  },
+  "intents": [
+    {
+      "reference": "demo-D",
+      "currency": "usd",
+      "status": "succeeded",
+      "amount": 60000,
+      "amount_received": 60000
+    },
+    {
+      "reference": "demo-F",
+      "currency": "usd",
+      "status": "processing",
+      "amount": 169000,
+      "amount_received": 0
+    }
+  ]
+}

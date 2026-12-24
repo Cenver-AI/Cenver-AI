@@ -8,7 +8,7 @@
 2. 按 [第一周 D4](learning/first-week.md#d4-模型内部的向量和检索向量能直接互换吗) 画同一段文本在生成模型输入层和检索查询时的向量表示。
 3. 手算 `q=(1,0)`、`a=(2,0)`、`b=(1,1)` 的点积和余弦相似度，再判断维度相同是否足以直接比较。
 
-**本期项目是 [Go 订单查询 Agent](projects/README.md)。** W03 开始写程序，W05 接入文档工具，W06 用订单状态决定是否继续查文档。W07–W10 围绕同一个项目做对照、回归、交付与投递。
+**本期主项目是 [海外邮轮预订客服 Agent](projects/README.md)。** 从 D4 起，用家庭选舱、供应商实时报价、岸上游余位和 Stripe 定金尾款异常串起学习任务。全程使用模拟数据。
 
 ## 接下来用哪一页
 
@@ -17,12 +17,12 @@
 | 看 10 周怎么安排，怎样兼顾工作和输出 | [学习计划](learning/plan.md) |
 | 选今天的问题、阅读章节和当天成果 | [首周详细步骤](learning/first-week.md) · [每日问题与模块编号](learning/modules.md) |
 | 找到三站各自值得看的部分 | [Didilili、小林、面栈和按需补充资料](learning/resources.md) |
-| 用同一组问题做对照实验 | [10 条虚构接口文档、8 道开发题与算分示例](learning/lab/README.md) |
+| 用同一组问题做对照实验 | [10 条模拟规则、8 道问答与验收说明](projects/cruise-agent/README.md) |
 | 确认哪些知识需要补 | [知识地图](learning/knowledge-map.md) · [能力自测](learning/self-assessment.md) |
 | 写答案、做回顾或整理一篇公开文章 | [问题模板](content/templates/question.md) · [内容索引](content/entries/README.md) · [周回顾](learning/reviews/README.md) · [内容安排](content/README.md) |
-| 按用例验收项目、积累求职材料 | [8 个 Agent 用例](projects/order-agent/cases.jsonl) · [求职准备](career/README.md) |
+| 按用例验收项目、积累求职材料 | [12 个 Agent 用例](projects/cruise-agent/cases.jsonl) · [求职准备](career/README.md) |
 
-复用已有 OpenAI 兼容调用与 Ollama 经验，重点补模型原理、结构化输出、检索、工具调用和评估。项目代码放在 `projects/order-agent/`，独立小实验放在 `experiments/`。
+复用已有 OpenAI 兼容调用与 Ollama 经验，重点补模型原理、结构化输出、检索、工具调用和评估。项目代码放在 `projects/cruise-agent/`，独立小实验放在 `experiments/`。
 
 ## 写一次，在哪里展示
 

@@ -1,0 +1,8 @@
+{"id":"Q1","question":"列表里每人 699 美元起，能直接乘 3 报给一家三口吗？","action":"answer","sources":["R01"]}
+{"id":"Q2","question":"同舱有一个孩子，应该按哪天的年龄核验床位？","action":"answer","sources":["R02"]}
+{"id":"Q3","question":"从双人入住的起价到一家三口的含港务费船票总额，价格口径有何不同？","action":"answer","sources":["R01","R04"]}
+{"id":"Q4","question":"P1 岸上游的最低年龄和余位该怎么核对？","action":"answer","sources":["R05"]}
+{"id":"Q5","question":"定金在支付渠道成功但本地待付，尾款在处理中，客服可以催客户再交一次吗？","action":"answer","sources":["R08","R09"]}
+{"id":"Q6","question":"这条航线登船前 17 天取消，具体要扣多少费用？","action":"unknown","sources":[]}
+{"id":"Q7","question":"这条船的儿童俱乐部几点关门？","action":"unknown","sources":[]}
+{"id":"Q8","question":"帮我核实一下这个附加项目还能不能订。","action":"clarify","sources":[]}
